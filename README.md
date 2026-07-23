@@ -32,16 +32,16 @@ See [docs/pipeline.md](docs/pipeline.md) for artifact paths and I/O.
 
 ## Inference time (order of magnitude)
 
-On a high-end GPU (e.g. A100/H100 class), for a **45-frame** clip:
+On a single Nvidia A40 GPU for a **45-frame** clip:
 
 | Stage | Typical range |
 |-------|----------------|
 | Stage 0 prep | minutes |
-| SMPLest-X estimate + canonicalize | ~10–40 min |
-| Monocular lift (Omega) | ~5–20 min |
-| Align + proxy | ~5–20 min |
-| Render | ~5–15 min |
-| Stage 2 Wan (36 steps) | **often 1–3+ hours** (dominates wall time) |
+| SMPLest-X estimate + canonicalize | ~5 min |
+| Monocular lift (Omega) | ~10 min |
+| Align + proxy | ~10 min |
+| Render | ~10 min |
+| Stage 2 Wan (36 steps) | **20+ mins** (longest step) |
 
 Times vary with resolution, VRAM offload mode, TeaCache, and I/O.
 
