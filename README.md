@@ -121,8 +121,8 @@ Defaults live in [`configs/default.yaml`](configs/default.yaml).
 | `stage_1.smplx.align.temporal` | enabled | Pass-2 refine; see commented recipe at top of `default.yaml` |
 | `stage_1.rendering.fg_compositing` | `mesh_mask` | mesh FG + splat BG |
 
-## Citation / acknowledgements
+## Acknowledgements
 
-Please cite **FreeOrbit4D** and the upstream models you use (SMPLest-X, SMPL-X, ViTPose, VGGT-Omega / PAGE-4D, Wan2.2, SAM2). This package is a human-only integration of FreeOrbit4D’s training-free redirection stack with SMPL-X geometry.
+FO4DSMPLX is a human-only SMPL-X extension of [FreeOrbit4D](https://github.com/VVeiCao/FreeOrbit4D/tree/main) that incorporates several open-source projects and foundation models. We thank the authors of [SMPLest-X](https://github.com/MotrixLab/SMPLest-X), [SMPL-X](https://github.com/vchoutas/smplx), [ViTPose](https://github.com/vitae-transformer/vitpose), [VGGT-Omega](https://github.com/facebookresearch/vggt-omega), [PAGE-4D](https://github.com/kaichen-z/PAGE4D), [Wan2.2-VACE-Fun-A14B](https://huggingface.co/alibaba-pai/Wan2.2-VACE-Fun-A14B), [Qwen3-VL](https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct), [PyTorch3D](https://github.com/facebookresearch/pytorch3d), and [SAM2](https://github.com/facebookresearch/sam2).
 
 Apache-2.0 — see [LICENSE](LICENSE).
