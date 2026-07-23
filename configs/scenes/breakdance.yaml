@@ -1,0 +1,58 @@
+_base_: ../default.yaml
+
+project:
+  name: breakdance
+  input_images: demo/breakdance/images
+  input_masks: demo/breakdance/masks
+  output_prepared: outputs/prepared/breakdance
+  output_rendering_base: outputs/rendering/breakdance
+
+common:
+  seed: 88
+
+stage_0:
+  preparation:
+    mode: direct
+
+stage_1:
+  smplx:
+    enabled: true
+    backend: smplest_x
+    pipeline_mode: human_only
+    export_meshes: true
+    allow_partial_fits: true
+    bbox_select: mask_iou
+    use_joint_anchors: false
+    overlay_on_pointcloud: false
+    render_depth_normals: false
+    use_mesh_raster_depth: true
+    canonicalize:
+      enabled: true
+      remove_root_rot: true
+    align:
+      export_debug: true
+      source: canon
+      joint_source: vitpose
+      dense_align: false
+  background:
+    lifting_backend: vggt_omega
+    fg_bg_split_mode: mask_only
+    point_source: backproject
+    confidence_threshold: 50.0
+    vggt_omega:
+      lift_mode: dpg_split
+      preprocess_mode: balanced
+      image_resolution: 512
+      enable_alignment: false
+  camera:
+    mode: arc
+    arc_type: yaw
+    arc_angle: 90
+    num_keyframes: 8
+  rendering:
+    foreground_source: smplx_proxy
+    use_trajectory_ground: false
+    fg_compositing: mesh_mask
+    arc_type: yaw
+    arc_angle: 90
+    arc_radius_scale: 1.0

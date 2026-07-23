@@ -1,0 +1,192 @@
+# Default configuration for FO4DSMPLX (human-only FreeOrbit4D + SMPL-X)
+#
+# SMPLest-X canonical mesh temporal settings (root rotation removed):
+#
+# temporal:
+#         enabled: true
+#         outlier_detection: true
+#         outlier_interpolate: true
+#         num_outlier_passes: 3
+#         outlier_mad_k_start: 2.0
+#         outlier_mad_k_end: 2.0
+#         outlier_min_vote: 1
+#         outlier_local_neighbors: 2
+#         outlier_min_frames: 3
+#         global_scale: true
+#         smooth_passes: 1
+#         rotation_smooth: true
+#         rotation_smooth_window: 11
+#         translation_smooth: true
+#         translation_smooth_window: 5
+
+common:
+  device: cuda
+  seed: 23
+  deterministic: true
+  num_frames: null
+  num_workers: 4
+
+# Project paths are auto-generated: outputs/{stage}/{name}
+project:
+  output_root: outputs
+
+stage_0:
+  preparation:
+    mode: direct          # human-only: prepare original RGB + FG mask (no SV4D)
+    human_only_minimal: true
+    output_height: 480
+    output_width: 832
+    mask_union_rembg: false
+
+stage_1:
+  background:
+    lifting_backend: vggt_omega   # page4d_dpg | vggt_omega
+    confidence_threshold: 50.0
+    fg_depth_filter: true
+    fg_depth_mad_k: 2.5
+    pad_pixels: 5
+    voxel_size: 0.001
+    outlier_nb_neighbors: 500
+    outlier_std_ratio: 1.5
+    point_source: backproject
+    monocular_image: original
+    target_long_edge: null
+    divisor: null
+    dpg:
+      checkpoint: checkpoints/dpg/checkpoint_150.pt
+    vggt_omega:
+      checkpoint: checkpoints/vggt_omega/vggt_omega_1b_512.pt
+      variant: 1B-512
+      image_resolution: 512
+      preprocess_mode: balanced
+      patch_size: 16
+      enable_alignment: false
+      lift_mode: dpg_split
+      filter_depth_edges: true
+      depth_edge_rtol: 0.03
+      conf_percentile: 50.0
+      mask_sky: false
+      mask_black_bg: false
+      mask_white_bg: false
+      max_scene_points: 0
+    fg_bg_split_mode: mask_only
+    fusion_exclude_border: true   # exclude dilated mask border from BG
+
+  smplx:
+    enabled: true
+    backend: smplest_x
+    pipeline_mode: human_only
+    repo_root: third_party/SMPLest-X
+    ckpt_name: smplest_x_h
+    detection_conf: 0.5
+    bbox_select: largest
+    bbox_min_mask_iou: 0.0
+    bbox_tiebreak: area
+    shared_beta_method: median
+    use_shared_beta: true
+    refine_poses: true
+    pose_refine_steps: 30
+    pose_refine_lr: 0.01
+    use_joint_anchors: true
+    joint_anchor_weight: 0.35
+    overlay_on_pointcloud: true
+    overlay_samples: 8000
+    overlay_distance: 0.015
+    render_depth_normals: false
+    use_mesh_raster_depth: true
+    export_meshes: true
+    allow_partial_fits: false
+    force_reinfer: false
+    canonicalize:
+      enabled: true
+      remove_root_rot: true
+      export_ply: true
+      overwrite: true
+      viz_draw_axes: false
+    align:
+      ransac: true
+      ransac_iters: 1000
+      ransac_weighted_sampling: true
+      inlier_thresh: 0.05
+      min_inliers: 6
+      sample_size: 4
+      export_debug: true
+      joint_source: vitpose
+      joint_score_threshold: 0.05
+      source: canon
+      use_dpg_confidence: true
+      temporal:
+        enabled: true
+        outlier_detection: true
+        outlier_interpolate: true
+        num_outlier_passes: 3
+        outlier_mad_k_start: 2.0
+        outlier_mad_k_end: 2.0
+        outlier_min_vote: 1
+        outlier_local_neighbors: 2
+        outlier_min_frames: 3
+        global_scale: true
+        smooth_passes: 1
+        rotation_smooth: true
+        rotation_smooth_window: 11
+        translation_smooth: true
+        translation_smooth_window: 5
+      dense_align: false
+      dense_min_points: 50
+      dense_max_samples: 3000
+      dense_inlier_thresh: 0.05
+      dense_min_inliers: 50
+      dense_ransac_iters: 500
+      vitpose:
+        repo_root: third_party/ViTPose
+        config_path: configs/body/2d_kpt_sview_rgb_img/topdown_heatmap/coco/ViTPose_huge_coco_256x192.py
+        checkpoint_path: checkpoints/vitpose/coco.pth
+        device: cuda:0
+        bbox_source: processed
+        pointmap_window_radius: 4
+        pointmap_min_window_samples: 1
+        overlay_radius_px: 5
+        export_video: true
+        allow_dense_align: false
+    proxy:
+      default_color: [190, 165, 145]
+      surface_samples: 80000
+      include_vertices: true
+      export_debug_ply: true
+    visualization:
+      mesh_color: [185, 145, 110]
+      normal_shading: true
+      overlay_original: false
+      overlay_alpha: 0.78
+
+  camera:
+    mode: arc
+    arc_type: yaw
+    arc_angle: -120
+    num_keyframes: 8
+
+  rendering:
+    foreground_source: auto
+    use_trajectory_ground: false
+    fg_compositing: mesh_mask
+    point_radius_px: 1.0
+    image_height: 480
+    image_width: 832
+    depth_percentile_min: 1.0
+    depth_percentile_max: 99.0
+    background_color: 127
+    fps: 10
+    arc_type: yaw
+    arc_angle: -120
+    arc_radius_scale: 1.0
+
+stage_2:
+  model_name: "Wan2.2-VACE-Fun-A14B"
+  seed: null
+  num_inference_steps: 36
+  sigma_shift: 8.0
+  cfg_scale: 5.0
+  offload_mode: cpu
+  tiled: true
+  tea_cache_l1_thresh: 0.15
+  tea_cache_model_id: "Wan2.2-VACE-Fun-A14B"

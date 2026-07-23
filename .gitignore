@@ -1,0 +1,47 @@
+# Data and outputs
+outputs/
+data/user/
+
+configs/user/
+
+# Large vendor weights (download via scripts)
+third_party/SMPLest-X/pretrained_models/
+third_party/SMPLest-X/human_models/
+
+# Model weights
+checkpoints/
+models/
+src/
+
+# IDE
+.vscode/
+.claude/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.Python
+env/
+venv/
+.env
+.vendor_py/
+
+# Jupyter
+.ipynb_checkpoints
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+run_logs/
+
+# Local notes
+.local/

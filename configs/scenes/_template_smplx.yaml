@@ -1,0 +1,48 @@
+_base_: ../default.yaml
+
+# Template for a new human-only SMPL-X scene.
+# Copy to configs/user/<scene>.yaml (or configs/scenes/) and fill paths.
+
+project:
+  name: SCENE_NAME
+  input_images: data/user/SCENE_NAME/images
+  input_masks: data/user/SCENE_NAME/masks
+  output_prepared: outputs/prepared/SCENE_NAME
+  output_rendering_base: outputs/rendering/SCENE_NAME
+
+common:
+  seed: 88
+
+stage_0:
+  preparation:
+    mode: direct
+
+stage_1:
+  smplx:
+    enabled: true
+    backend: smplest_x
+    pipeline_mode: human_only
+    export_meshes: true
+    allow_partial_fits: true
+    bbox_select: mask_iou
+    use_mesh_raster_depth: true
+    canonicalize:
+      enabled: true
+      remove_root_rot: true
+    align:
+      source: canon
+      joint_source: vitpose
+  background:
+    lifting_backend: vggt_omega
+    fg_bg_split_mode: mask_only
+  camera:
+    mode: arc
+    arc_type: yaw
+    arc_angle: -120
+    num_keyframes: 8
+  rendering:
+    foreground_source: smplx_proxy
+    fg_compositing: mesh_mask
+    arc_type: yaw
+    arc_angle: -120
+    arc_radius_scale: 1.0
