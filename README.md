@@ -38,10 +38,10 @@ On a single Nvidia A40 GPU for a **45-frame** clip:
 |-------|----------------|
 | Stage 0 prep | minutes |
 | SMPLest-X estimate + canonicalize | ~5 min |
-| Monocular lift (Omega) | ~10 min |
-| Align + proxy | ~10 min |
-| Render | ~10 min |
-| Stage 2 Wan (36 steps) | **20+ mins** (longest step) |
+| Monocular lift (Omega) | ~1 min |
+| Align + proxy | ~2 min |
+| Depth render | ~1 min |
+| Stage 2 Wan (36 steps) | **15 mins** (longest step) |
 
 Times vary with resolution, VRAM offload mode, TeaCache, and I/O.
 
